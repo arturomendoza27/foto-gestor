@@ -296,7 +296,7 @@ const firstLastName = parts.length > 0 ? parts[0] : client.nombreCompleto;
         <Input
           placeholder="Buscar por cédula o nombre..."
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => setSearch(e.target.value.toUpperCase())}
           className="pl-10 h-12"
         />
         {search && (
