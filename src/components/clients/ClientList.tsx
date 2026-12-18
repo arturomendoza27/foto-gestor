@@ -38,6 +38,7 @@ import {
   Trash2,
   Copy,
   FileSpreadsheet,
+  FileText,
   X,
   Loader2,
   Users,
@@ -286,6 +287,14 @@ const firstLastName = parts.length > 0 ? parts[0] : client.nombreCompleto;
           >
             <FileSpreadsheet className="h-4 w-4 mr-2" />
             Importar Excel
+          </Button>
+          <Button 
+            variant="secondary" 
+            onClick={() => window.open("/api/reports/missing-photos", "_blank")}
+            className="flex-1 sm:flex-none h-11"
+          >
+            <FileText className="h-4 w-4 mr-2" />
+            Informe Fotos
           </Button>
         </div>
       </div>
