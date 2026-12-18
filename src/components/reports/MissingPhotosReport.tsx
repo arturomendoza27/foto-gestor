@@ -142,18 +142,20 @@ export function MissingPhotosReport() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Cédula</TableHead>
-                    <TableHead>Nombre Completo</TableHead>
-                    <TableHead className="hidden md:table-cell">RH</TableHead>
-                    <TableHead className="hidden lg:table-cell">Registros de Foto</TableHead>
-                    <TableHead>Fotos Faltantes</TableHead>
+                    <TableHead className="w-[130px] min-w-[130px]">Cédula</TableHead>
+                    <TableHead className="w-[320px] min-w-[320px] max-w-[400px]">Nombre Completo</TableHead>
+                    <TableHead className="hidden md:table-cell w-[80px] min-w-[80px]">RH</TableHead>
+                    <TableHead className="hidden lg:table-cell w-[140px] min-w-[140px]">Registros de Foto</TableHead>
+                    <TableHead className="w-[200px] min-w-[200px] max-w-[300px]">Fotos Faltantes</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {records.map((record, i) => (
                     <TableRow key={i}>
-                      <TableCell className="font-medium">{record.cedula}</TableCell>
-                      <TableCell>{record.nombreCompleto}</TableCell>
+                      <TableCell className="font-medium font-mono text-sm">{record.cedula}</TableCell>
+                      <TableCell>
+                        <span className="truncate block max-w-full">{record.nombreCompleto}</span>
+                      </TableCell>
                       <TableCell className="hidden md:table-cell">
                         {record.rh ? (
                           <Badge variant="secondary">{record.rh}</Badge>

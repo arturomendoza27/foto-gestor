@@ -1,5 +1,3 @@
-"use client";
-
 import { useState, useEffect, useCallback } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -32,7 +30,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Select,
   SelectContent,
@@ -304,22 +301,26 @@ export function UserManagement() {
               <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
             </div>
           ) : (
-            <ScrollArea className="max-h-[500px]">
+            <div className="overflow-x-auto max-h-[500px] overflow-y-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Nombre</TableHead>
-                    <TableHead>Email</TableHead>
-                    <TableHead>Rol</TableHead>
-                    <TableHead className="text-center">Estado</TableHead>
-                    <TableHead className="text-right">Acciones</TableHead>
+                    <TableHead className="w-[200px] min-w-[200px] max-w-[280px]">Nombre</TableHead>
+                    <TableHead className="w-[250px] min-w-[250px] max-w-[350px]">Email</TableHead>
+                    <TableHead className="w-[140px] min-w-[140px]">Rol</TableHead>
+                    <TableHead className="w-[80px] min-w-[80px] text-center">Estado</TableHead>
+                    <TableHead className="w-[120px] min-w-[120px] text-right">Acciones</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {users.map((user) => (
                     <TableRow key={user.id}>
-                      <TableCell className="font-medium">{user.name}</TableCell>
-                      <TableCell>{user.email}</TableCell>
+                      <TableCell className="font-medium">
+                        <span className="truncate block max-w-full">{user.name}</span>
+                      </TableCell>
+                      <TableCell>
+                        <span className="truncate block max-w-full">{user.email}</span>
+                      </TableCell>
                       <TableCell>
                         <Badge variant={user.role === "ADMIN" ? "default" : "secondary"}>
                           {user.role === "ADMIN" ? (
@@ -369,7 +370,7 @@ export function UserManagement() {
                   ))}
                 </TableBody>
               </Table>
-            </ScrollArea>
+            </div>
           )}
         </CardContent>
       </Card>

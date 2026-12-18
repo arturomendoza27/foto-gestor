@@ -1,5 +1,3 @@
-"use client";
-
 import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -30,7 +28,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Plus,
   Search,
@@ -336,29 +333,29 @@ const firstLastName = parts.length > 0 ? parts[0] : client.nombreCompleto;
               <p className="text-sm">Intente con otra búsqueda o agregue un nuevo cliente</p>
             </div>
           ) : (
-            <ScrollArea className="max-h-[500px]">
+            <div className="overflow-x-auto max-h-[500px] overflow-y-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="w-[120px]">Cédula</TableHead>
-                    <TableHead>Nombre Completo</TableHead>
-                    <TableHead className="hidden md:table-cell">RH</TableHead>
-                    <TableHead className="hidden lg:table-cell">Fotos</TableHead>
-                    <TableHead className="text-right">Acciones</TableHead>
+                    <TableHead className="w-[130px] min-w-[130px]">Cédula</TableHead>
+                    <TableHead className="w-[320px] min-w-[320px] max-w-[400px]">Nombre Completo</TableHead>
+                    <TableHead className="hidden md:table-cell w-[80px] min-w-[80px]">RH</TableHead>
+                    <TableHead className="hidden lg:table-cell w-[100px] min-w-[100px]">Fotos</TableHead>
+                    <TableHead className="w-[120px] min-w-[120px] text-right">Acciones</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {clients.map((client) => (
                     <TableRow key={client.id}>
-                      <TableCell className="font-medium">{client.cedula}</TableCell>
+                      <TableCell className="font-medium font-mono text-sm">{client.cedula}</TableCell>
                       <TableCell>
-                        <div className="flex items-center gap-2">
-                          <span className="truncate max-w-[200px]">{client.nombreCompleto}</span>
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="truncate block max-w-full">{client.nombreCompleto}</span>
                           <Button
                             variant="ghost"
                             size="sm"
                             onClick={() => copyFirstLastName(client)}
-                            className="h-8 w-8 p-0 shrink-0"
+                            className="h-8 w-8 p-0 shrink-0 flex-shrink-0"
                             title="Copiar apellido"
                           >
                             {copiedId === client.id ? (
@@ -401,7 +398,7 @@ const firstLastName = parts.length > 0 ? parts[0] : client.nombreCompleto;
                   ))}
                 </TableBody>
               </Table>
-            </ScrollArea>
+            </div>
           )}
         </CardContent>
       </Card>

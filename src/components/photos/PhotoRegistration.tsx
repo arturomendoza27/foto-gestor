@@ -1,5 +1,3 @@
-"use client";
-
 import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,7 +29,6 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Plus,
@@ -389,33 +386,33 @@ export function PhotoRegistration() {
               <p className="text-sm">Agregue un nuevo registro para comenzar</p>
             </div>
           ) : (
-            <ScrollArea className="max-h-[500px]">
+            <div className="overflow-x-auto max-h-[500px] overflow-y-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Cliente</TableHead>
-                    <TableHead>Foto con Gorra</TableHead>
-                    <TableHead className="hidden sm:table-cell">Foto sin Gorra</TableHead>
-                    <TableHead className="hidden md:table-cell">Foto de Frente</TableHead>
-                    <TableHead className="text-center">E</TableHead>
-                    <TableHead className="text-center">I</TableHead>
-                    <TableHead className="text-center">P</TableHead>
-                    <TableHead className="text-right">Acciones</TableHead>
+                    <TableHead className="w-[200px] min-w-[200px] max-w-[280px]">Cliente</TableHead>
+                    <TableHead className="w-[160px] min-w-[160px]">Foto con Gorra</TableHead>
+                    <TableHead className="hidden sm:table-cell w-[160px] min-w-[160px]">Foto sin Gorra</TableHead>
+                    <TableHead className="hidden md:table-cell w-[160px] min-w-[160px]">Foto de Frente</TableHead>
+                    <TableHead className="w-[50px] min-w-[50px] text-center">E</TableHead>
+                    <TableHead className="w-[50px] min-w-[50px] text-center">I</TableHead>
+                    <TableHead className="w-[50px] min-w-[50px] text-center">P</TableHead>
+                    <TableHead className="w-[100px] min-w-[100px] text-right">Acciones</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {photos.map((photo) => (
                     <TableRow key={photo.id}>
                       <TableCell>
-                        <div>
-                          <p className="font-medium truncate max-w-[120px]">{photo.client.nombreCompleto}</p>
+                        <div className="min-w-0">
+                          <p className="font-medium truncate block max-w-full">{photo.client.nombreCompleto}</p>
                           <p className="text-xs text-muted-foreground">{photo.client.rh}</p>
                         </div>
                       </TableCell>
                       <TableCell>
                         {photo.fotoConGorra ? (
-                          <Badge variant="outline" className="bg-orange-50 dark:bg-orange-950/30">
-                            <HardHat className="h-3 w-3 mr-1 text-orange-600" />
+                          <Badge variant="outline" className="bg-orange-50 dark:bg-orange-950/30 truncate block max-w-full">
+                            <HardHat className="h-3 w-3 mr-1 text-orange-600 flex-shrink-0" />
                             {photo.fotoConGorra}
                           </Badge>
                         ) : (
@@ -424,8 +421,8 @@ export function PhotoRegistration() {
                       </TableCell>
                       <TableCell className="hidden sm:table-cell">
                         {photo.fotoSinGorra ? (
-                          <Badge variant="outline" className="bg-blue-50 dark:bg-blue-950/30">
-                            <UserCircle className="h-3 w-3 mr-1 text-blue-600" />
+                          <Badge variant="outline" className="bg-blue-50 dark:bg-blue-950/30 truncate block max-w-full">
+                            <UserCircle className="h-3 w-3 mr-1 text-blue-600 flex-shrink-0" />
                             {photo.fotoSinGorra}
                           </Badge>
                         ) : (
@@ -434,8 +431,8 @@ export function PhotoRegistration() {
                       </TableCell>
                       <TableCell className="hidden md:table-cell">
                         {photo.fotoDeFrente ? (
-                          <Badge variant="outline" className="bg-green-50 dark:bg-green-950/30">
-                            <CircleDot className="h-3 w-3 mr-1 text-green-600" />
+                          <Badge variant="outline" className="bg-green-50 dark:bg-green-950/30 truncate block max-w-full">
+                            <CircleDot className="h-3 w-3 mr-1 text-green-600 flex-shrink-0" />
                             {photo.fotoDeFrente}
                           </Badge>
                         ) : (
@@ -511,7 +508,7 @@ export function PhotoRegistration() {
                   ))}
                 </TableBody>
               </Table>
-            </ScrollArea>
+            </div>
           )}
         </CardContent>
       </Card>
