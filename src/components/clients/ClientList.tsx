@@ -46,6 +46,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Toaster } from "@/components/ui/toaster";
+import { MissingPhotosReport } from "@/components/reports/MissingPhotosReport";
 
 // ============================================
 // INTERFACES
@@ -73,6 +74,7 @@ export function ClientList() {
   const [clientToDelete, setClientToDelete] = useState<Client | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [isImporting, setIsImporting] = useState(false);
+  const [showReport, setShowReport] = useState(false);
   const { toast } = useToast();
 
   // Estado del formulario
@@ -290,11 +292,11 @@ const firstLastName = parts.length > 0 ? parts[0] : client.nombreCompleto;
           </Button>
           <Button 
             variant="secondary" 
-            onClick={() => window.open("/api/reports/missing-photos", "_blank")}
+            onClick={() => setShowReport(!showReport)}
             className="flex-1 sm:flex-none h-11"
           >
             <FileText className="h-4 w-4 mr-2" />
-            Informe Fotos
+            {showReport ? "Ocultar Informe" : "Informe Fotos"}
           </Button>
         </div>
       </div>
@@ -403,6 +405,9 @@ const firstLastName = parts.length > 0 ? parts[0] : client.nombreCompleto;
           )}
         </CardContent>
       </Card>
+
+      {/* Informe de fotos incompletas (visible en página) */}
+      {showReport && <MissingPhotosReport />}
 
       {/* Diálogo de crear/editar - Simplificado */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>

@@ -121,4 +121,37 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /* Print styles for reports */
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+    .print-header {
+      display: block;
+    }
+    body {
+      background: white !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 4px 8px;
+    }
+    .badge {
+      border: 1px solid #999;
+      padding: 2px 6px;
+      font-size: 11px;
+    }
+    page {
+      background: white;
+      display: block;
+      margin: 0;
+    }
+  }
 }
