@@ -73,7 +73,13 @@ export async function GET(request: NextRequest) {
     const chunks: Buffer[] = [];
 
     return new NextResponse(new Promise((resolve, reject) => {
-      // Título
+      // Capturar chunks del stream
+      doc.on("data", (chunk: Buffer) => {
+        chunks.push(chunk);
+      });
+      doc.on("error", reject);
+
+      // --- Contenido del PDF ---
       doc.fontSize(18).text("INFORME DE CLIENTES CON FOTOS INCOMPLETAS", { align: "center" });
       doc.moveDown(0.5);
       doc.fontSize(12).text(
@@ -87,7 +93,7 @@ export async function GET(request: NextRequest) {
       const clientsWithoutAnyPhoto = report.filter(r => !r.hasAnyPhotoRecord).length;
       const clientsWithMissingPhotos = report.filter(r => r.hasAnyPhotoRecord && r.missingLabels.length > 0).length;
 
-      doc.fontSize(13).text("RESUMEN", { underline: true });
+      doc.fontSize(13).text("RESUMEN");
       doc.moveDown(0.3);
       doc.fontSize(12).text(`Total de clientes en informe: ${totalClients}`);
       doc.fontSize(12).text(`Clientes sin fotos registradas: ${clientsWithoutAnyPhoto}`);
@@ -95,7 +101,7 @@ export async function GET(request: NextRequest) {
       doc.moveDown(1);
 
       // Detalle
-      doc.fontSize(13).text("DETALLE DE CLIENTES", { underline: true });
+      doc.fontSize(13).text("DETALLE DE CLIENTES");
       doc.moveDown(0.5);
 
       // Encabezados
@@ -108,27 +114,32 @@ export async function GET(request: NextRequest) {
 
       // Línea debajo de encabezados
       y += 18;
-      doc.moveTo(40, y).lineTo(555, y).strokeColor("#ccc").stroke();
+      doc.moveTo(40, y);
+      doc.lineTo(555, y);
+      doc.strokeColor("#ccc");
+      doc.stroke();
       y += 5;
 
       // Filas
       for (let i = 0; i < report.length; i++) {
         const client = report[i];
-        
+
         // Fondo alternado
         if (i % 2 === 0) {
           doc.fillColor("#f5f5f5");
-          doc.rect(40, y, 515, 22).fill();
+          doc.rect(40, y, 515, 22);
+          doc.fill();
         }
 
-        doc.fillColor("black").fontSize(9);
+        doc.fillColor("black");
+        doc.fontSize(9);
         doc.text(client.cedula, 45, y + 3, { width: 80 });
         doc.text(client.nombreCompleto, 125, y + 3, { width: 180 });
         doc.text(client.rh || "-", 305, y + 3, { width: 40 });
-        
+
         // Fotos faltantes
-        const missingText = client.missingLabels.length > 0 
-          ? client.missingLabels.join(", ") 
+        const missingText = client.missingLabels.length > 0
+          ? client.missingLabels.join(", ")
           : "Completo";
         doc.text(missingText, 345, y + 3, { width: 210 });
 
@@ -147,11 +158,16 @@ export async function GET(request: NextRequest) {
         { align: "center" }
       );
 
-      // Finalizar
+      // Finalizar documento y devolver buffer
       doc.end();
-      doc.on("data", (chunk: Buffer) => chunks.push(chunk));
-      doc.on("error", reject);
-      doc.on("finish", () => resolve(Buffer.concat(chunks)));
+      doc.on("finish", () => {
+        try {
+          const pdfBuffer = Buffer.concat(chunks);
+          resolve(pdfBuffer);
+        } catch (e) {
+          reject(e);
+        }
+      });
     })).set({
       headers: {
         "Content-Disposition": "attachment; filename=reporte-clientes-fotos-incompletas.pdf",
@@ -159,8 +175,11 @@ export async function GET(request: NextRequest) {
       }
     });
 
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error al generar el informe:", error);
-    return NextResponse.json({ error: "Error al generar el informe" }, { status: 500 });
+    return NextResponse.json({
+      error: "Error al generar el informe",
+      details: error?.message ?? String(error)
+    }, { status: 500 });
   }
 }
