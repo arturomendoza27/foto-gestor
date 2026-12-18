@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/table";
 import { FileText, Print, RefreshCw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 interface MissingPhotoRecord {
@@ -190,14 +190,10 @@ export function MissingPhotosReport() {
             </div>
           )}
         </CardContent>
-        <CardFooter className="flex justify-between items-center border-t">
-          <span className="text-xs text-muted-foreground">
-            {records.length} cliente(s) en el informe
-          </span>
-          <span className="text-xs text-muted-foreground">
-            FotoGestor - Informe generado el {new Date().toLocaleDateString("es-CO")}
-          </span>
-        </CardFooter>
+        <div className="flex justify-between items-center border-t px-6 py-4 text-xs text-muted-foreground no-print">
+          <span>{records.length} cliente(s) en el informe</span>
+          <span>FotoGestor - Informe generado el {new Date().toLocaleDateString("es-CO")}</span>
+        </div>
       </Card>
     </section>
   );
